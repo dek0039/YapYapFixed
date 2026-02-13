@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Page
+    x:Class="YapYap.Views.WelcomePage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="using:YapYap.Views"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    mc:Ignorable="d">
+ 
+        <Grid>
+            <StackPanel 
+            HorizontalAlignment="Center" 
+            VerticalAlignment="Center" 
+            Width="400" 
+            Spacing="20">
+
+                <Border Padding="30" CornerRadius="12" Background="#1E1E1E">
+                    <StackPanel Spacing="15">
+
+                        <TextBlock
+                     Text="Welcome to YapYap"
+                     FontSize="28"
+                     FontWeight="Bold"
+                     Foreground="White"
+                     TextAlignment="Center"/>
+
+                    <TextBlock
+                     Text="Chat. Connect. Enjoy."
+                     FontSize="18"
+                     Foreground="#AAAAAA"
+                     TextAlignment="Center"/>
+
+                        <Rectangle
+                     Height="2"
+                     Width="100"
+                     Fill="#FF00C6FB"
+                     Margin="0,10"
+                     HorizontalAlignment="Center"/>
+
+                        <Button
+                     Content="Login"
+                     Height="45"
+                     FontSize="16"
+                     Background="#2ecc71"
+                     Foreground="White"
+                     CornerRadius="8"
+                     Click="ToLoginPage_Click"/>
+
+                        <Button
+                     Content="Register"
+                     Height="45"
+                     FontSize="16"
+                     Background="#2ecc71"
+                     Foreground="White"
+                     CornerRadius="8"
+                     Click="ToRegisterPage_Click"/>
+
+                    </StackPanel>
+                </Border>
+
+            </StackPanel>
+        </Grid>
+    </Page>

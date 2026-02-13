@@ -1,0 +1,91 @@
+<Page
+    x:Class="YapYap.Views.FriendRequestPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:models="using:YapYap.Models"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+    mc:Ignorable="d"
+    Background="{ThemeResource ApplicationPageBackgroundThemeBrush}">
+    <Grid>
+        <Border
+            Width="420"
+            Padding="24"
+            CornerRadius="12"
+            Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
+            HorizontalAlignment="Center"
+            VerticalAlignment="Center"
+            BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
+            BorderThickness="1">
+            <StackPanel Spacing="16">
+
+                <TextBlock Text="Add a Friend" FontSize="22" FontWeight="SemiBold"/>
+                <TextBlock Text="You can add friends using their username." Opacity="0.7" TextWrapping="Wrap"/>
+                <StackPanel Orientation="Horizontal" Spacing="12">
+                    <Ellipse Width="48" Height="48">
+                        <Ellipse.Fill>
+                            <ImageBrush ImageSource="ms-appx:///Assets/DefaultAvatar.png" Stretch="UniformToFill"/>
+                        </Ellipse.Fill>
+                    </Ellipse>
+                    <TextBox x:Name="UsernameTextBox" PlaceholderText="Username#1234" VerticalAlignment="Center" Width="260"/>
+                </StackPanel>
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Spacing="12">
+                    <Button Content="Cancel" Style="{ThemeResource DefaultButtonStyle}" Click="GoBack_Click"/>
+                    <Button Content="Send Friend Request" Style="{ThemeResource AccentButtonStyle}" Click="SendFriendRequest_Click"/>
+                </StackPanel>
+
+                <Rectangle Height="1" Fill="Gray" Opacity="0.2" Margin="0,16"/>
+
+                <TextBlock Text="Incoming Friend Requests" FontSize="20" FontWeight="SemiBold"/>
+                <ListView x:Name="IncomingRequestsListView" 
+                          ItemsSource="{x:Bind IncomingRequests, Mode=OneWay}"
+                          SelectionMode="None"
+                          MaxHeight="200">
+                    <ListView.ItemTemplate>
+                        <DataTemplate x:DataType="models:FriendRequest">
+                            <StackPanel Orientation="Horizontal" Spacing="12" VerticalAlignment="Center" Padding="4">
+                                <TextBlock Text="{x:Bind SenderName, Mode=OneWay}" 
+                                           VerticalAlignment="Center" 
+                                           Width="200"/>
+                                <Button Content="Accept" 
+                                        Click="AcceptRequest_Click" 
+                                        Style="{ThemeResource AccentButtonStyle}" 
+                                        Tag="{x:Bind Id, Mode=OneWay}"/>
+                                <Button Content="Deny" 
+                                        Click="DenyRequest_Click" 
+                                        Style="{ThemeResource DefaultButtonStyle}" 
+                                        Tag="{x:Bind Id, Mode=OneWay}"/>
+                            </StackPanel>
+                        </DataTemplate>
+                    </ListView.ItemTemplate>
+                </ListView>
+
+                <Rectangle Height="1" Fill="Gray" Opacity="0.2" Margin="0,16"/>
+
+                <TextBlock Text="Your Friends" FontSize="20" FontWeight="SemiBold"/>
+                <ListView x:Name="FriendsListView" 
+          ItemsSource="{x:Bind Friends, Mode=OneWay}"
+          SelectionMode="None"
+          MaxHeight="200">
+                    <ListView.ItemTemplate>
+                        <DataTemplate x:DataType="models:Friend">
+                            <StackPanel Orientation="Horizontal" Spacing="12" VerticalAlignment="Center" Padding="4">
+                                <TextBlock Text="{x:Bind UserName, Mode=OneWay}" 
+                           VerticalAlignment="Center" 
+                           Width="150"/>
+                                <Button Content="Message" 
+                        Click="MessageFriend_Click" 
+                        Tag="{x:Bind UserId, Mode=OneWay}"
+                        Style="{ThemeResource AccentButtonStyle}"/>
+                                <Button Content="Remove" 
+                        Click="RemoveFriend_Click" 
+                        Tag="{x:Bind Id, Mode=OneWay}" 
+                        Style="{ThemeResource DefaultButtonStyle}"/>
+                            </StackPanel>
+                        </DataTemplate>
+                    </ListView.ItemTemplate>
+                </ListView>
+            </StackPanel>
+        </Border>
+    </Grid>
+</Page>

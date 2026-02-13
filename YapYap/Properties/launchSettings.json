@@ -1,0 +1,10 @@
+{
+  "profiles": {
+    "YapYap (Package)": {
+      "commandName": "MsixPackage"
+    },
+    "YapYap (Unpackaged)": {
+      "commandName": "Project"
+    }
+  }
+}
